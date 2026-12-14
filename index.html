@@ -1,5 +1,5 @@
 <!doctype html><html lang="uz"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bozorlik Ro'yxati</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: one-column phone app, sticky top bar + 4 tabs, compact rows */
 :root{
@@ -27,8 +27,8 @@ h1 small{font-size:12px;color:var(--muted);font-weight:500;text-align:right}
 .tabs button{position:relative;border:0;background:transparent;color:var(--muted);font:600 11px var(--font);padding:4px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;min-width:0}
 .tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-selected="true"]{color:var(--accent)}
-.tabs .plus{justify-self:center;width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--card);font:400 32px/1 var(--font);margin-top:-26px;padding:0;justify-content:center;box-shadow:0 4px 12px rgba(30,70,40,.28);border:4px solid var(--bg)}
-.badge{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:var(--card);font-size:10.5px;line-height:16px}
+.tabs .plus{justify-self:center;width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--on,#fff);font:400 32px/1 var(--font);margin-top:-26px;padding:0;justify-content:center;box-shadow:0 4px 12px rgba(30,70,40,.28);border:4px solid var(--bg)}
+.badge{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:var(--on,#fff);font-size:10.5px;line-height:16px}
 .badge:empty,.badge[data-zero]{display:none}
 section{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
@@ -48,14 +48,14 @@ section{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .name small{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.name{background:none;border:0;padding:4px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .row.done .name{text-decoration:line-through;color:var(--muted)}
-.chk{width:24px;height:24px;border-radius:6px;border:2px solid var(--line);background:transparent;cursor:pointer;flex:none;display:grid;place-items:center;color:var(--card);font-size:13px;padding:0}
+.chk{width:24px;height:24px;border-radius:6px;border:2px solid var(--line);background:transparent;cursor:pointer;flex:none;display:grid;place-items:center;color:var(--on,#fff);font-size:13px;padding:0}
 .row.done .chk{background:var(--accent);border-color:var(--accent)}
 .qty{display:flex;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
 .qty button,.x{width:30px;height:30px;border:0;border-radius:6px;background:var(--bg);color:var(--fg);font:600 15px var(--font);cursor:pointer;padding:0;flex:none}
 .qty span{min-width:44px;text-align:center;font-size:13px}
 .x{background:transparent;color:var(--muted)}
 .x.del{color:var(--warn)}
-.x.sure{background:var(--warn);color:var(--card);width:auto;padding:0 8px;font-size:12px}
+.x.sure{background:var(--warn);color:var(--on,#fff);width:auto;padding:0 8px;font-size:12px}
 .sum{font-size:12px;color:var(--muted);min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
 .row.done .sum{opacity:.5}
 .unit{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
@@ -121,6 +121,9 @@ body.kb{padding-bottom:16px}
 .hero .hrow small{font-size:11px;opacity:.85}
 .wrow{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--bg);color:var(--fg);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;text-align:left;overflow:hidden}
 .wrow+.wrow{margin-top:6px}
+.whd{display:flex;align-items:center;gap:10px}.whd .wmain{flex:1;min-width:0}
+.wpl{flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1.5px dashed var(--accent);background:var(--card);color:var(--accent);font:500 24px/1 var(--font);cursor:pointer;display:grid;place-items:center;padding:0}
+.wpl:active{transform:scale(.94)}.wrow.today .wpl{background:var(--accent);color:var(--on,#fff);border-style:solid}
 .wrow{flex-direction:column;align-items:stretch;gap:7px;cursor:default}
 .wmain{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:inherit;padding:0;font:inherit;text-align:left;cursor:pointer}
 .wplus{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
@@ -145,7 +148,7 @@ body.kb{padding-bottom:16px}
 .wd{width:44px;flex:none;text-align:center;border-radius:11px;padding:5px 0;background:var(--card)}
 .wd small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase}
 .wd b{font-size:19px;font-variant-numeric:tabular-nums}
-.wrow.today .wd{background:var(--accent);color:var(--card)}.wrow.today .wd small{color:var(--card);opacity:.85}
+.wrow.today .wd{background:var(--accent);color:var(--on,#fff)}.wrow.today .wd small{color:var(--on,#fff);opacity:.85}
 .wmid{flex:1;min-width:0}.wmid b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wmid small{font-size:12px;color:var(--muted)}
 .wsum{font-weight:800;font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .wsum.zero{color:var(--muted);font-weight:500}
@@ -158,14 +161,14 @@ body.kb{padding-bottom:16px}
 .cday.out{visibility:hidden}
 .cday.today{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cday.has{background:var(--accent-soft);font-weight:700}
-.cday.sel{background:var(--accent);color:var(--card)}
+.cday.sel{background:var(--accent);color:var(--on,#fff)}
 .cday i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--accent);line-height:1}
 .cday:active{transform:scale(.95)}
 .daybtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .daybtns .btn{padding:13px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
 .dayt svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dayt{color:var(--fg)!important;border-color:var(--accent)!important}
-.cday.sel i{color:var(--card)}
+.cday.sel i{color:var(--on,#fff)}
 .mini{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
 .minib{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 11.5px var(--font);padding:4px 8px;border-radius:999px;cursor:pointer}
 .minib svg{width:13px;height:13px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -184,7 +187,7 @@ body.kb{padding-bottom:16px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);padding:3px;border-radius:11px;margin-bottom:10px}
 .seg button{border:0;background:transparent;color:var(--muted);font:600 13.5px var(--font);padding:9px 4px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button.on{background:var(--card);color:var(--fg)}
-.seg span{font-size:11px;background:var(--accent);color:var(--card);border-radius:9px;padding:0 6px;line-height:17px}
+.seg span{font-size:11px;background:var(--accent);color:var(--on,#fff);border-radius:9px;padding:0 6px;line-height:17px}
 .seg span:empty{display:none}
 .lcard.inb{background:var(--card);border:1px solid var(--line)}
 .inbtag{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-bottom:3px}
@@ -235,14 +238,14 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .pcal .wdh{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;padding:2px 0}
 .pday{aspect-ratio:1;border:0;border-radius:10px;background:var(--bg);color:var(--fg);font:600 15px var(--font);cursor:pointer;position:relative;padding:0;font-variant-numeric:tabular-nums}
 .pday.out{visibility:hidden}.pday.today{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.pday.on{background:var(--accent);color:var(--card)}
+.pday.on{background:var(--accent);color:var(--on,#fff)}
 .pday.has::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
 .pday.on.has::after{background:var(--card)}
 .phead{display:flex;align-items:center;justify-content:space-between}
 .phead .x{width:38px;height:38px;border-radius:10px;background:var(--bg);font-size:22px;color:var(--fg)}
 .ptpl{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border-radius:12px;padding:8px 12px}
 .sbtn.tpon{border-color:var(--accent);background:var(--accent-soft)}
-.tpchk{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--card)}
+.tpchk{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--on,#fff)}
 .tpon .tpchk{background:var(--accent);border-color:var(--accent)}
 .gtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .gtabs::-webkit-scrollbar{display:none}
@@ -250,7 +253,7 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .gtab b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtab small{font-size:11.5px;color:var(--muted)}
 .gtab.on{border-color:var(--accent);background:var(--accent-soft)}.gtab.on small{color:var(--accent)}
 #iconPick{z-index:40}
-.padd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:var(--accent);color:var(--card);border-radius:12px;padding:11px;font:700 15px var(--font);cursor:pointer}
+.padd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:var(--accent);color:var(--on,#fff);border-radius:12px;padding:11px;font:700 15px var(--font);cursor:pointer}
 .padd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .catform input{padding:7px 10px;font-size:14px}.catform .btn{padding:7px 10px;font-size:13px}
 #catList .row{min-height:44px;padding:4px 6px 4px 8px;gap:4px}
@@ -258,7 +261,7 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 #catList .name{font-size:14.5px}#catList .x{width:28px;height:28px;font-size:14px}#catList .cnt{font-size:12px;min-width:16px}
 .ug{display:flex;flex-wrap:wrap;gap:5px}
 .ug button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:9px;padding:6px 10px;font:600 13px var(--font);cursor:pointer}
-.ug button.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.ug button.on{background:var(--accent);border-color:var(--accent);color:var(--on,#fff)}
 .pcalc{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:9px;padding:7px 10px}.pcalc b{color:var(--accent)}
 .pfh{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#2f7d4a,#56b37a);color:#fff;border-radius:18px;padding:16px}
 .pfav{width:56px;height:56px;flex:none;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:24px;font-weight:800}
@@ -279,7 +282,7 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .mtabs button.on{background:var(--card);color:var(--fg)}
 .modal.full{align-items:flex-start;padding:0}
 .modal.full .sheet{max-width:520px;max-height:100vh!important;min-height:100vh;border-radius:0 0 16px 16px;padding-top:max(16px,env(safe-area-inset-top,0px))}
-.mpadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:var(--accent);color:var(--card);border-radius:10px;padding:8px 12px;font:700 13.5px var(--font);cursor:pointer}
+.mpadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:var(--accent);color:var(--on,#fff);border-radius:10px;padding:8px 12px;font:700 13.5px var(--font);cursor:pointer}
 .mpadd span{font-size:20px;line-height:1;font-weight:600}
 .cpcp{padding:0;overflow:hidden;border-radius:10px;position:relative}
 .cpun{position:absolute;top:5px;left:5px;z-index:2;width:20px;height:20px;border-radius:50%;border:0;background:var(--warn);color:#fff;font-size:14px;line-height:20px;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -311,7 +314,7 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .cpcat .cimg{width:30px;height:30px;border-radius:9px;flex:0 0 auto}.cpcat .cimg svg{width:17px;height:17px}
 .cpcat span{display:flex;flex-direction:column;line-height:1.15;text-align:left;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cpcat small{font-size:10.5px;color:var(--muted);font-weight:500}
-.cpcat.on{background:var(--accent);border-color:var(--accent);color:var(--card)}.cpcat.on small{color:var(--card);opacity:.85}.cpcat.on .cimg{background:rgba(255,255,255,.22)}.cpcat.on .cimg svg{stroke:var(--card)}
+.cpcat.on{background:var(--accent);border-color:var(--accent);color:var(--on,#fff)}.cpcat.on small{color:var(--on,#fff);opacity:.85}.cpcat.on .cimg{background:rgba(255,255,255,.22)}.cpcat.on .cimg svg{stroke:var(--card)}
 #v-list .seg.three button{font-size:12px;white-space:nowrap;padding:9px 2px;gap:4px}#v-list .seg.three button span{font-size:10px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
 .hc{background:linear-gradient(160deg,var(--accent-soft),var(--card) 70%);border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
 .hch{display:flex;align-items:flex-start;gap:8px}.hcn{flex:1;min-width:0;display:flex;flex-direction:column}.hcn b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcn small{font-size:11.5px;color:var(--muted)}
@@ -331,9 +334,31 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .agday{width:100%;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;gap:10px}
 .agday.empty{opacity:.55}.agday .name{flex:1;text-align:left;align-items:flex-start}
 .btn[data-agshare]{display:flex;align-items:center;justify-content:center;gap:6px}.btn[data-agshare] svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.agday.on{background:var(--accent-soft)}
-.agck{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--card);flex:0 0 auto}
+.agck{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--on,#fff);flex:0 0 auto}
 .agday.on .agck{background:var(--accent);border-color:var(--accent)}
 .agd{display:flex;flex-direction:column;align-items:center;min-width:30px;font-weight:800;font-size:16px;line-height:1.05}.agd small{font-size:9.5px;color:var(--muted);font-weight:700}
+.mlist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.mcard{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0}.mcard+.mcard{border-top:1px solid var(--line)}
+.mpic{width:104px;height:104px;border-radius:50%;border:0;padding:0;overflow:hidden;background:var(--accent-soft);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.mpic>img{width:100%;height:100%;object-fit:cover}
+.mcol{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:70%;height:70%}.mcol i{display:grid;place-items:center}.mcol .cimg{width:100%;height:100%;border-radius:12px;background:var(--card)}.mcol .cimg svg{width:58%;height:58%}.mcol .cimg img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.mpic.one .mcol{grid-template-columns:1fr;width:62%;height:62%}.mpic.one .mcol .cimg{border-radius:50%}
+.mtx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mnm{font-size:16.5px;font-weight:800;text-transform:uppercase;line-height:1.2;overflow-wrap:anywhere}
+.mds{color:var(--muted);font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mft{display:flex;align-items:center;gap:2px;margin-top:4px}.mpr{flex:1;font-size:17px;font-weight:800}
+.mft .x{width:34px;height:34px}.mft .x svg{width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mcard.cpm{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-top:1px solid var(--line);border-radius:0}
+.mlist .mcard.cpm:first-child{border-top:0}
+.mcard.cpm .mpic{display:grid;place-items:center;overflow:hidden}
+.mcard.cpm.on .mpic{outline:3px solid var(--accent);outline-offset:3px}
+.cpsel{width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:#f2f2f2;color:#11a04d;font-size:24px;font-weight:400;line-height:1;transition:background-color .25s,color .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mcard.cpm.on .cpsel{background:var(--accent);color:#fff;font-size:18px;font-weight:800;transform:scale(1.08)}
+.hca .ib.botb{width:auto!important;padding:0 12px;gap:6px;display:flex;align-items:center;background:#229ed9!important;border-color:#229ed9!important;color:#fff;border-radius:999px;font:700 13px var(--font)}
+.hca .ib.botb svg{width:16px;height:16px;fill:none!important;stroke:#fff!important;stroke-width:2;stroke-linejoin:round}
+.botto{display:flex;align-items:center;gap:10px;background:#f5f5f5;border-radius:18px;padding:10px 12px}.botto>span:nth-child(2){flex:1;display:flex;flex-direction:column}.botto small{color:var(--muted);font-size:12px}
+.botav{width:38px;height:38px;border-radius:50%;background:#229ed9;display:grid;place-items:center}.botav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.sbtn.botgo{background:#229ed9!important;color:#fff!important;border:0!important;justify-content:center;font-weight:800}.sbtn.botgo svg{fill:none!important;stroke:#fff!important}
 .mpadd.dim{opacity:.55}
 .cpp.on.ok{font-size:14px}
 .cpbox{position:sticky;bottom:0;z-index:2;background:var(--card);border:1.5px solid var(--accent);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
@@ -346,12 +371,12 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .cpi{position:relative;aspect-ratio:1;border-radius:9px;background:var(--accent-soft);margin-bottom:4px;overflow:hidden}
 .cpi .cimg{width:100%;height:100%;border-radius:9px;background:none}.cpi .cimg svg{width:52%;height:52%}
 .cpp{position:absolute;right:3px;bottom:3px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--card);color:var(--accent);font-size:17px;font-weight:600;line-height:22px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.cpp.on{background:var(--accent);color:var(--card);font-size:9.5px;font-weight:700}
+.cpp.on{background:var(--accent);color:var(--on,#fff);font-size:9.5px;font-weight:700}
 .cpc b{font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 .cpn{font-size:10.5px;line-height:1.25;padding:0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cpc small{font-size:9.5px;color:var(--muted);padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bigplus{display:flex;align-items:center;gap:14px;width:100%;border:2px dashed var(--accent);background:var(--accent-soft);color:var(--fg);border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;text-align:left}
-.bigplus span{width:46px;height:46px;flex:none;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-size:30px;line-height:1}
+.bigplus span{width:46px;height:46px;flex:none;border-radius:50%;background:var(--accent);color:var(--on,#fff);display:grid;place-items:center;font-size:30px;line-height:1}
 .bigplus b{font-size:17px}.bigplus small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
 .dcard{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
 .dimg .cimg{width:52px;height:52px;border-radius:14px}
@@ -372,11 +397,191 @@ form,.bar{display:flex;gap:6px}
 input,select{flex:1;min-width:0;font:15px var(--font);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 select.u{flex:0 0 78px}
 .row input{padding:5px 8px}
-.btn{border:0;background:var(--accent);color:var(--card);font:600 14px var(--font);padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn{border:0;background:var(--accent);color:var(--on,#fff);font:600 14px var(--font);padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .btn:disabled{opacity:.45}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:20;max-width:90vw}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ===== Yangi dizayn: oq fon, kulrang pill segmentlar, to'q yashil asosiy rang ===== */
+:root:root:root{--bg:#ffffff;--card:#f5f5f5;--fg:#1f1f1f;--muted:#8c8c8c;--line:#ececec;--accent:#075c33;--accent-soft:#eaf4ee;--warn:#e53935;--on:#ffffff;--gold:#ffc700;
+  --font:"Manrope","Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+body{font-size:15.5px;letter-spacing:-.005em}
+header{background:#fff;padding-block:14px 10px}
+h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+h1 small{color:var(--muted)}
+.label{text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--muted)}
+/* pill segmentlar */
+.seg,.mtabs{background:#f2f2f2;border-radius:999px;padding:5px;gap:4px}
+.mtabs{border-radius:24px}
+.seg button,.mtabs button{border-radius:999px;color:#9a9a9a;font-weight:600;font-size:14px;padding:10px 6px}
+.seg button.on,.mtabs button.on{background:#fff;color:var(--fg);font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.seg.four button{border-radius:18px}
+/* tugmalar */
+.btn{border-radius:999px;padding:12px 18px;font:700 15px var(--font);background:var(--accent);color:#fff}
+.btn.ghost{background:#f2f2f2;color:var(--fg);border:0}
+.mpadd,.padd{border-radius:999px;padding:15px 18px;font-weight:800;font-size:16px;background:var(--accent);box-shadow:0 6px 16px rgba(7,92,51,.22)}
+.ctplb{border:0;background:#f5f5f5;border-radius:20px}
+/* inputlar */
+input,select{background:#f3f3f3;border:1.5px solid transparent;border-radius:14px;padding:12px 14px;font-size:16px}
+input:focus,select:focus{outline:0;border-color:var(--accent);background:#fff}
+/* ro'yxatlar va kartalar */
+.list{background:#fff;border:0;border-radius:0}
+.row{border-top:1px solid var(--line);padding:12px 4px;min-height:56px}
+.list .row:first-child{border-top:0}
+.pform{background:#f7f7f7;border:0;border-radius:24px;padding:14px}
+.total{background:#f5f5f5;border-radius:20px;padding:14px 16px}
+.total b{color:var(--fg)!important;font-weight:800}
+.lc,.hc{background:#f6f6f6!important;border:0!important;border-radius:22px!important}
+.empty{color:var(--muted)}
+/* kalendar */
+.hero{background:var(--accent);border-radius:26px}
+.hero::after{background:rgba(255,255,255,.07)}
+.hero .hrow div{background:rgba(255,255,255,.12);border-radius:16px}
+.wrow{background:#f6f6f6;border-radius:24px;padding:12px 14px}
+.wrow .bar{background:#e6f1ea;border-radius:24px}
+.wrow.today .wd{background:var(--accent)}
+.wpl{border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--accent);font-size:28px}
+.wrow.today .wpl{background:var(--accent);color:#fff}
+.wplus .wfill{border:0!important;background:#fff!important;border-radius:16px!important;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+/* + oynasidagi kartalar (namunadagi qo'shimchalar kabi) */
+.cpg{gap:10px}
+.cpc{background:#f7f7f7;border:0;border-radius:20px;box-shadow:none;padding:6px 6px 10px}
+.cpc .cpi{background:#fff;border-radius:16px}
+.cpp{left:6px;right:auto;top:6px;bottom:auto;width:28px;height:28px;min-width:28px;border-radius:50%;background:#fff;color:#11a04d;font-size:22px;line-height:28px;font-weight:400;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.cpp.on{left:auto;right:6px;top:auto;bottom:6px;width:auto;border-radius:12px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;padding:0 7px}
+.cpp.on.ok{left:6px;right:auto;top:6px;bottom:auto;width:28px;padding:0;border-radius:50%;font-size:15px}
+.cpun{left:auto!important;right:6px;background:var(--warn)}
+.cpc b{color:#11a04d}.cpcp .cpmain b{color:#11a04d}
+.cpb{border-top:0;gap:6px;padding:0 4px 2px}.cpb button{background:#fff;border-radius:999px;border:0!important;padding:5px 0}.cpb button.on{background:var(--gold)}
+.cpcp.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.cpdd{border:0;background:#f5f5f5;border-radius:22px}.cpdd.open{outline:2px solid var(--accent)}
+.cpddl{border-top:0}.cpddl button.on{background:#fff}
+.cpbox{background:#fff;border:0;border-radius:26px 26px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14)}
+.cpsug button{background:#f3f3f3;border:0;border-radius:16px}.cpsug .mine{background:#fff3c4}
+/* menyu kartalari (namunadagi kabi) */
+.mlist{background:#fff;border:0;border-radius:0;padding:0}
+.mcard{grid-template-columns:136px minmax(0,1fr)!important;gap:20px!important;padding:22px 0!important;align-items:center}
+.mpw{position:relative;width:136px;height:136px}
+.mpic{width:136px!important;height:136px!important;background:#f5f5f5!important;box-shadow:0 14px 20px -14px rgba(0,0,0,.45)!important}
+.mpic.photo{background:#fff!important}
+.mpic>img{image-rendering:auto}
+.mcam{position:absolute;right:2px;bottom:6px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer;padding:0}
+.mcam svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.mtx{cursor:pointer;gap:8px!important}
+.mnm{font-size:18px!important;letter-spacing:.005em!important}
+.mds{font-size:15px!important;line-height:1.4!important;-webkit-line-clamp:3!important}
+.mpr{font-size:19px!important;white-space:nowrap}
+.mcard{grid-template-columns:120px minmax(0,1fr)!important;gap:16px!important}
+.mpw{width:120px;height:120px}
+.mpic{width:120px!important;height:120px!important;border-radius:20px!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.35)!important}
+.mpic>img{border-radius:20px}
+.mcol .cimg,.mpic.one .mcol .cimg{border-radius:12px}
+.mcam{width:30px;height:30px;right:-6px;bottom:-6px;border:2px solid #fff}
+.mcam svg{width:15px;height:15px}
+.mft{gap:8px!important;margin-top:6px!important}
+.mft .x{width:36px!important;height:36px!important;border-radius:50%!important;display:grid;place-items:center;padding:0;font-size:20px;line-height:1;border:0;flex:0 0 auto}
+.mft .x[data-tedit]{background:#f2f2f2}.mft .x[data-tedit] svg{stroke:var(--fg)!important}
+.mft .x.del{background:#fdecec;color:var(--warn)}
+.mft{flex-wrap:wrap;row-gap:8px}.mpr{flex:1 1 auto!important}
+.mft .x.del.sure{width:auto!important;max-width:100%;border-radius:999px!important;padding:0 14px;background:var(--warn);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+/* ===== Animatsiyalar ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(40px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px) scale(.95)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(7,92,51,.35)}100%{box-shadow:0 0 0 14px rgba(7,92,51,0)}}
+section.anim{animation:fadeIn .25s ease both}
+section.anim>*{animation:fadeUp .4s cubic-bezier(.2,.8,.2,1) both}
+section.anim>*:nth-child(2){animation-delay:.04s}section.anim>*:nth-child(3){animation-delay:.08s}section.anim>*:nth-child(4){animation-delay:.12s}section.anim>*:nth-child(n+5){animation-delay:.16s}
+section.anim .mcard,section.anim .wrow,section.anim .hc,section.anim .lc,section.anim .list .row,section.anim .cpc{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+section.anim .mcard:nth-child(2),section.anim .wrow:nth-child(2),section.anim .row:nth-child(2){animation-delay:.06s}
+section.anim .mcard:nth-child(3),section.anim .wrow:nth-child(3),section.anim .row:nth-child(3){animation-delay:.12s}
+section.anim .mcard:nth-child(4),section.anim .wrow:nth-child(4),section.anim .row:nth-child(4){animation-delay:.18s}
+section.anim .mcard:nth-child(n+5),section.anim .wrow:nth-child(n+5),section.anim .row:nth-child(n+5){animation-delay:.24s}
+.modal.anim{animation:fadeIn .2s ease both}.modal.anim .sheet{animation:sheetUp .35s cubic-bezier(.2,.8,.2,1) both}
+.modal.anim .cpc{animation:fadeUp .4s cubic-bezier(.2,.8,.2,1) both}
+.toast:not([hidden]){animation:toastIn .3s cubic-bezier(.2,.8,.2,1) both}
+.cpp.on,.agck,.wfill,.sgchip{animation:pop .3s ease both}
+.cpbox{animation:sheetUp .3s cubic-bezier(.2,.8,.2,1) both}
+.x.sure{animation:pop .25s ease both}
+button{transition:transform .12s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.96)}
+.seg button,.mtabs button,.tabs button{transition:background-color .25s ease,color .25s ease,box-shadow .25s ease,transform .12s ease}
+.tabs button[aria-selected="true"] svg{animation:pop .35s ease}
+.tabs .plus:active{transform:scale(.9) rotate(90deg)}
+.tabs .plus{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.wrow.today .wpl{animation:pulse 1.8s ease-out 2}
+.mpic img,.mpic{transition:transform .3s ease}.mpic:active{transform:scale(.95)}
+input,select{transition:border-color .2s ease,background-color .2s ease}
+.hero{animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+/* ===== Pastki panel: suzuvchi, to'qroq ranglar, animatsiya ===== */
+:root:root:root{--accent:#064b2a;--accent-soft:#e4f0e8}
+body{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}
+.tabs{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;max-width:540px;margin:0 auto;border-radius:30px;background:#fff!important;padding:8px 6px 8px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)!important;border:1px solid #efefef!important}
+.tabs button{color:#4d4d4d!important;font:700 11.5px var(--font)!important;gap:4px!important;padding:2px 0 0!important;z-index:0}
+.tabs button svg{width:24px!important;height:24px!important;stroke-width:2!important;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tabs button[role=tab]::before{content:"";position:absolute;top:-3px;left:50%;width:58px;height:32px;margin-left:-29px;border-radius:16px;background:var(--accent-soft);z-index:-1;transform:scale(.3);opacity:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .2s ease}
+.tabs button[aria-selected="true"]{color:var(--accent)!important}
+.tabs button[aria-selected="true"]::before{transform:scale(1);opacity:1}
+.tabs button[aria-selected="true"] svg{transform:translateY(-1px) scale(1.08);animation:none}
+.tabs button[role=tab]:active svg{transform:scale(.85)}
+.tabs .plus{width:60px!important;height:60px!important;margin-top:-34px!important;border:5px solid #fff!important;background:linear-gradient(145deg,#0a6a3b,#043a20)!important;color:#fff!important;font:300 34px/1 var(--font)!important;
+  box-shadow:0 10px 22px rgba(4,58,32,.38)!important;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s ease!important}
+.tabs .plus:active{transform:scale(.88) rotate(90deg)!important;box-shadow:0 4px 10px rgba(4,58,32,.3)!important}
+.tabs .plus::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(6,75,42,.35);animation:ring 2.6s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.35);opacity:0}}
+.badge{background:#e53935!important;border:2px solid #fff;line-height:15px!important;top:-4px!important;animation:pop .35s ease}
+.toast{bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+/* ===== Pastki panel v2: ixcham, och kulrang, sirpanuvchi indikator ===== */
+.tabs{padding:5px 6px!important;border-radius:26px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 6px 22px rgba(0,0,0,.08)!important;border:1px solid #f0f0f0!important}
+.tabs button{color:#a9a9a9!important;font:600 10.5px var(--font)!important;gap:2px!important;padding:5px 0 3px!important;transition:color .3s ease!important}
+.tabs button svg{width:20px!important;height:20px!important;stroke-width:1.9!important}
+.tabs button[role=tab]::before{display:none}
+.tabs button[aria-selected="true"]{color:#555!important}
+.tabs button[aria-selected="true"] svg{transform:translateY(-1px);animation:tabHop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tabHop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-5px) scale(1.12)}100%{transform:translateY(-1px) scale(1)}}
+.tabs .tind{position:absolute;top:5px;height:calc(100% - 10px);border-radius:20px;background:#f1f1f1;z-index:0;pointer-events:none;transition:left .45s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+.tabs .plus{width:48px!important;height:48px!important;margin-top:-22px!important;border:4px solid #fff!important;background:#efefef!important;color:#6a6a6a!important;font:300 28px/1 var(--font)!important;box-shadow:0 6px 16px rgba(0,0,0,.12)!important}
+.tabs .plus::after{display:none}
+.tabs .plus:active{transform:scale(.86) rotate(90deg)!important;background:#e4e4e4!important}
+.tabs .plus.spin{animation:plusSpin .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes plusSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(135deg) scale(.88)}100%{transform:rotate(180deg) scale(1)}}
+.badge{top:-2px!important;font-size:9.5px!important;min-width:15px!important;line-height:13px!important}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+.tabs{background:#ededed!important;border:0!important;box-shadow:0 6px 20px rgba(0,0,0,.07)!important}
+.tabs button{color:#9b9b9b!important}
+.tabs button[aria-selected="true"]{color:#2e2e2e!important}
+.tabs .tind{background:#d4d4d4!important}
+.tabs .plus{background:#d9d9d9!important;color:#4a4a4a!important;border-color:#fff!important}
+.tabs .plus:active{background:#c8c8c8!important}
+.badge{border-color:#ededed!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mcard{grid-template-columns:128px minmax(0,1fr);gap:18px;padding:18px 0}
+.mpic{width:128px;height:128px;background:#f5f5f5;box-shadow:0 10px 18px -10px rgba(0,0,0,.35)}
+.mnm{font-size:17px;font-weight:800;letter-spacing:.01em}
+.mds{font-size:14.5px;color:#9a9a9a}
+.mpr{font-size:19px;font-weight:800;color:var(--fg)}
+/* pastki panel */
+.tabs{background:#fff;border-top:0;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+.tabs button{font-weight:700}
+.tabs .plus{background:var(--accent);border-color:#fff;box-shadow:0 6px 16px rgba(7,92,51,.3)}
+.badge{background:var(--warn)}
+/* oynalar */
+.modal{background:rgba(0,0,0,.4)}
+.sheet{background:#fff;border-radius:26px}
+.modal.full .sheet{border-radius:0 0 26px 26px}
+.toast{background:#1f1f1f;color:#fff;border-radius:999px;padding:10px 18px}
+.x.del,.del{color:var(--warn)}
+.chip{border:0;background:#f2f2f2;border-radius:999px;padding:7px 13px}
+.chip.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--fg);font-weight:700}
+.ug button{border:0;background:#f2f2f2;border-radius:999px}
+.agday.on{background:#eaf4ee}
+.lcs,.hcc{background:#fff;border:0}
+.pfhead,.pfh{border-radius:26px}
 </style>
 
 <div class="wrap">
@@ -425,7 +630,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <section id="v-add" hidden>
   <div class="total" id="lmBar" hidden><span id="lmText"></span><button class="btn" id="lmDone">Tayyor →</button><div class="mini" id="lmMini" style="flex-basis:100%;margin-top:2px"></div></div>
   <div class="gtabs" id="grpTabs" hidden></div>
-  <div class="seg four" id="mealSeg" hidden role="tablist"></div>
+  <div class="seg four" id="mealSeg" hidden role="tablist" style="display:none"></div>
   <form id="addProd" class="pform">
     <div class="label" id="pHead" style="margin:0">Yangi mahsulot</div>
     <div class="fl" id="catPickWrap" hidden>1. Kategoriyani tanlang<div class="chips" id="catPick" style="margin-top:2px"></div></div>
@@ -493,7 +698,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <!-- KATEGORIYALAR -->
 <section id="v-cat" hidden>
   <div class="lhead"><button class="btn ghost" data-pfback="1" aria-label="Profilga qaytish">←</button><b style="font-size:18px">Kategoriyalar</b></div>
-
+  
   <div id="catMenu" hidden style="flex-direction:column;gap:8px">
     <button type="button" class="ctplb" id="menuNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Yangi menyu<small>Nom bering va mahsulotlarni qo'shing</small></span><b>›</b></button>
     <div id="catTpl" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -534,8 +739,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <button type="button" class="mpadd" id="mProdNew"><span>+</span>Menyu qo'shish</button>
   <div class="mtabs" id="mTabs"></div>
   <div id="mMenu" style="display:flex;flex-direction:column;gap:8px">
-    <div id="tplList" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div class="hint">Ro'yxat tuzayotganda «Shablon saqlash» ni bossangiz, u shu yerga menyu bo'lib tushadi. ✎ bilan tahrirlaysiz. Menyuni kalendardagi «Shablon qo'shish» orqali istalgan kunlarga tushirasiz.</div>
+    <div id="tplList" class="mlist"></div>
+    <div class="hint">Menyuni bosib tahrirlaysiz. Kalendarda kunning + tugmasi orqali menyuni istalgan kunga qo'shasiz.</div>
   </div>
   <div id="mDish" hidden style="flex-direction:column;gap:8px"></div>
   <div id="mProd" hidden style="flex-direction:column;gap:8px"></div>
@@ -640,8 +845,7 @@ $('date').textContent=today();
 /* ---- Telegram Mini App ---- */
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
 if(TG){try{TG.ready();TG.expand();
-  const th=()=>{document.documentElement.dataset.theme=TG.colorScheme==='dark'?'dark':'light';
-    const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{TG.setHeaderColor(bg);TG.setBackgroundColor(bg)}catch(e){}};
+  const th=()=>{const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#ffffff';try{TG.setHeaderColor(bg);TG.setBackgroundColor(bg)}catch(e){}};
   th();TG.onEvent('themeChanged',th);
   if(TG.isVersionAtLeast('7.7'))TG.disableVerticalSwipes();
 }catch(e){}}
@@ -740,11 +944,10 @@ function render(){
    if(gs.length>1)$('grpTabs').innerHTML=gs.map((l,k)=>{const d=new Date(+l.id.slice(1));return`<button type="button" class="gtab${l.id===S.active?' on':''}" data-gsel="${l.id}"><b>${k+1}. ${esc(l.name)}</b><small>${curL.tmp?'':d.getDate()+'-'+UZM[d.getMonth()]+' · '}${l.items.length} ta · ${kfmt(cost(l.items))}</small></button>`}).join('')}
   if(listMode){const mc=k=>S.list.filter(i=>(i.meal||'o')===k);
     $('mealSeg').innerHTML=MEALS.map(([k,n,ic])=>`<button type="button" class="${k===mealSel?'on':''}${k==='all'?' all':''}" data-meal="${k}">${ic}${n}<span class="mc">${k==='all'?S.list.length:mc(k).length} ta</span></button>`).join('');
-    $('addProd').hidden=mealSel==='all';
+    $('addProd').hidden=false;
     const row=(i,k,n)=>{const p=P(i.p);return`<div class="row"><span class="cnt" style="min-width:18px;text-align:left">${n}.</span>${prodImg(p)}<span class="name">${esc(p.name)}<small>${fmt(i.q,p.unit)}${p.price?' × '+som(p.price):''}</small></span><span class="sum" style="font-size:13px;color:var(--fg)">${som(p.price*i.q)}</span><button class="x del" data-a="rm" data-k="${k}" aria-label="O'chirish">×</button></div>`};
     const idx=S.list.map((i,k)=>[i,k]);let html='';
-    if(mealSel==='all'){[['b'],['l'],['d'],['t'],['o']].forEach(([m])=>{const g=idx.filter(([i])=>(i.meal||'o')===m);if(!g.length)return;
-        html+=`<div class="mealh">${MEALN[m]}<span>${som(cost(g.map(x=>x[0])))}</span></div>`+g.map(([i,k],n)=>row(i,k,n+1)).join('')})}
+    if(mealSel==='all'){html=idx.map(([i,k],n)=>row(i,k,n+1)).join('')}
     else{const g=idx.filter(([i])=>(i.meal||'o')===mealSel);html=g.map(([i,k],n)=>row(i,k,n+1)).join('')}
     $('addList').innerHTML=html||`<div class="empty">${mealSel==='all'?'Hali mahsulot qo\'shilmadi':MEALN[mealSel]+' uchun hali mahsulot yo\'q'}</div>`;
     const cur=mealSel==='all'?S.list:mc(mealSel);
@@ -769,7 +972,8 @@ function render(){
     $('cdList').innerHTML=ps.length?ps.map(p=>`<div class="row${p.id===cdEdit?' editing':''}"><button class="cimgb" data-pimg="${p.id}" aria-label="Rasm tanlash">${prodImg(p)}</button><button class="name" data-cdedit="${p.id}">${esc(p.name)}</button><span class="unit">${p.price?som(p.price)+' / '+esc(p.unit):esc(p.unit)}</span><button class="x" data-cdedit="${p.id}" aria-label="Tahrirlash">✎</button><button class="x del" data-delp="${p.id}" aria-label="O'chirish">×</button></div>`).join(''):'<div class="empty">Bu kategoriyada hali mahsulot yo\'q. «+ Qo\'shish»ni bosing.</div>'}
   // Shablonlar
   $('tplList').innerHTML=S.templates.length?S.templates.map(t=>{const its=t.items.filter(i=>P(i.p)),c=cost(its);
-    return`<div class="tcard"><span class="tname">${esc(t.name)}<small>${t.parts&&t.parts.length>1?t.parts.length+' ta ro\'yxat · '+its.length+' ta mahsulot':its.length+' ta · '+(its.map(i=>esc(P(i.p).name)).join(', ')||'bo\'sh')}</small></span><span class="tprice">${c?n0(c):'—'}<small>so'm</small></span><button class="x" data-tedit="${t.id}" aria-label="Tahrirlash">${IC.edit}</button><button class="x del" data-delt="${t.id}" aria-label="O'chirish">×</button></div>`}).join(''):'<div class="list"><div class="empty">Shablonlar yo\'q</div></div>';
+    const pic=t.img&&t.img.t==='img'?`<img src="${t.img.v}" alt="">`:`<span class="mcol">${(its.length?its.slice(0,4):[null]).map(i=>`<i>${i?prodImg(P(i.p)):imgBox({t:'icon',v:'savat'})}</i>`).join('')}</span>`;
+    return`<div class="mcard"><div class="mpw"><button type="button" class="mpic${its.length===1&&!(t.img&&t.img.t==='img')?' one':''}${t.img&&t.img.t==='img'?' photo':''}" data-timg="${t.id}" aria-label="Rasmni o'zgartirish">${pic}</button><button type="button" class="mcam" data-timg="${t.id}" aria-label="Rasmni o'zgartirish"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div><div class="mtx" data-tedit="${t.id}" role="button" tabindex="0"><b class="mnm">${esc(t.name)}</b><span class="mds">${t.parts&&t.parts.length>1?t.parts.length+' ta ro\'yxat · ':''}${its.length?its.length+' ta mahsulot: '+its.map(i=>esc(P(i.p).name)).join(', '):'Hali mahsulot yo\'q'}</span><div class="mft"><span class="mpr">${c?n0(c):'0'} so'm</span><button class="x" data-tedit="${t.id}" aria-label="Tahrirlash">${IC.edit}</button><button class="x del" data-delt="${t.id}" aria-label="O'chirish">×</button></div></div></div>`}).join(''):'<div class="list"><div class="empty">Menyular yo\'q. Tepadagi «Menyu qo\'shish» ni bosing.</div></div>';
   renderDishes();
   save();
 }
@@ -821,8 +1025,8 @@ function catImg(c,lg){const v=S.catImg[c];const cls='cimg'+(lg?' lg':'');
   const k=v&&v.t==='icon'&&ICONS[v.v]?v.v:guessIcon(c);return`<span class="${cls}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></span>`}
 let pickT=null; // {k:'cat',id:nom} yoki {k:'prod',id:mahsulotId}
 let nlImg=null,nlImgs=[];
-const getImg=t=>t.k==='pnew'?(pE&&pE.img):t.k==='dish'?(dishE&&dishE.img):t.k==='newi'?nlImgs[t.i]:t.k==='cat'?S.catImg[t.id]:t.k==='new'?nlImg:t.k==='list'?S.lists.find(l=>l.id===t.id)?.img:P(t.id)?.img;
-function setImg(t,v){if(t.k==='pnew'){if(pE){pE.img=v||null;renderPE()}return}if(t.k==='dish'){if(dishE){dishE.img=v||null;renderDishE()}return}if(t.k==='newi'){nlImgs[t.i]=v||null;renderNlNames();return}if(t.k==='new'){nlImg=v||null;renderNlImg();return}if(t.k==='list'){const l=S.lists.find(x=>x.id===t.id);if(!l)return;if(v)l.img=v;else delete l.img;return}if(t.k==='cat'){if(v)S.catImg[t.id]=v;else delete S.catImg[t.id]}else{const p=P(t.id);if(!p)return;if(v)p.img=v;else delete p.img}}
+const getImg=t=>t.k==='tpl'?S.templates.find(x=>x.id===t.id)?.img:t.k==='pnew'?(pE&&pE.img):t.k==='dish'?(dishE&&dishE.img):t.k==='newi'?nlImgs[t.i]:t.k==='cat'?S.catImg[t.id]:t.k==='new'?nlImg:t.k==='list'?S.lists.find(l=>l.id===t.id)?.img:P(t.id)?.img;
+function setImg(t,v){if(t.k==='tpl'){const x=S.templates.find(y=>y.id===t.id);if(!x)return;if(v)x.img=v;else delete x.img;return}if(t.k==='pnew'){if(pE){pE.img=v||null;renderPE()}return}if(t.k==='dish'){if(dishE){dishE.img=v||null;renderDishE()}return}if(t.k==='newi'){nlImgs[t.i]=v||null;renderNlNames();return}if(t.k==='new'){nlImg=v||null;renderNlImg();return}if(t.k==='list'){const l=S.lists.find(x=>x.id===t.id);if(!l)return;if(v)l.img=v;else delete l.img;return}if(t.k==='cat'){if(v)S.catImg[t.id]=v;else delete S.catImg[t.id]}else{const p=P(t.id);if(!p)return;if(v)p.img=v;else delete p.img}}
 function prodImg(p,lg){const v=p.img,cls='cimg'+(lg?' lg':'');
   if(v&&v.t==='img')return`<span class="${cls}"><img src="${v.v}" alt=""></span>`;
   if(v&&v.t==='icon'&&ICONS[v.v])return`<span class="${cls}"><svg viewBox="0 0 24 24">${ICONS[v.v]}</svg></span>`;
@@ -831,18 +1035,19 @@ function imgBox(v,lg){const cls='cimg'+(lg?' lg':'');if(v&&v.t==='img')return`<s
   return`<span class="${cls}"><svg viewBox="0 0 24 24">${ICONS[v&&v.t==='icon'&&ICONS[v.v]?v.v:'savat']}</svg></span>`}
 function renderNlImg(){$('nlImgBtn').innerHTML=(nlImg?imgBox(nlImg):'<span class="cimg addimg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span>')+`<span>${nlImg?"Rasmni almashtirish":"Rasm qo'shish"}<small>ixtiyoriy</small></span>`}
 function openPicker(t){pickT=t;renderPicker();$('iconPick').hidden=false}
-function renderPicker(){const t=pickT,v=getImg(t),name=t.k==='pnew'?((pE&&pE.name)||'Mahsulot rasmi'):t.k==='dish'?((dishE&&dishE.name)||'Taom rasmi'):t.k==='newi'?(t.i+1)+"-ro'yxat rasmi":t.k==='cat'?t.id:t.k==='new'?"Ro'yxat rasmi":t.k==='list'?S.lists.find(l=>l.id===t.id).name:P(t.id).name,cur=v&&v.t==='icon'?v.v:null;
-  $('ipTitle').textContent=name;$('ipPrev').innerHTML=t.k==='cat'?catImg(t.id,true):t.k==='new'||t.k==='newi'||t.k==='list'||t.k==='dish'||t.k==='pnew'?imgBox(v,true):prodImg(P(t.id),true);
+function renderPicker(){const t=pickT,v=getImg(t),name=t.k==='tpl'?(S.templates.find(x=>x.id===t.id)||{}).name||'Menyu rasmi':t.k==='pnew'?((pE&&pE.name)||'Mahsulot rasmi'):t.k==='dish'?((dishE&&dishE.name)||'Taom rasmi'):t.k==='newi'?(t.i+1)+"-ro'yxat rasmi":t.k==='cat'?t.id:t.k==='new'?"Ro'yxat rasmi":t.k==='list'?S.lists.find(l=>l.id===t.id).name:P(t.id).name,cur=v&&v.t==='icon'?v.v:null;
+  $('ipTitle').textContent=name;$('ipPrev').innerHTML=t.k==='cat'?catImg(t.id,true):t.k==='new'||t.k==='newi'||t.k==='list'||t.k==='dish'||t.k==='pnew'||t.k==='tpl'?imgBox(v,true):prodImg(P(t.id),true);
   $('ipGrid').innerHTML=Object.keys(ICONS).map(k=>`<button type="button" class="${k===cur?'on':''}" data-icon="${k}" aria-label="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></button>`).join('');
   $('ipRemove').hidden=!v}
+document.addEventListener('click',e=>{const m=e.target.closest('.mtx[data-tedit]');if(!m||e.target.closest('button'))return;const b=document.querySelector(`button[data-tedit="${m.dataset.tedit}"]`);if(b)b.click()});
 $('ipClose').onclick=()=>{$('iconPick').hidden=true};
 $('iconPick').addEventListener('click',e=>{if(e.target.id==='iconPick')$('iconPick').hidden=true});
 $('ipRemove').onclick=()=>{setImg(pickT,null);renderPicker();render()};
 $('catFile').onchange=()=>{const f=$('catFile').files[0];$('catFile').value='';if(f)useImage(f)};
 function useImage(f){
-  const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const z=64,cv=document.createElement('canvas');cv.width=cv.height=z;
+  const big=pickT&&/^(tpl|dish|list|new|newi)$/.test(pickT.k);const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const z=big?360:64,cv=document.createElement('canvas');cv.width=cv.height=z;
     const sc=Math.max(z/im.width,z/im.height),w=im.width*sc,h=im.height*sc;cv.getContext('2d').drawImage(im,(z-w)/2,(z-h)/2,w,h);
-    setImg(pickT,{t:'img',v:cv.toDataURL('image/jpeg',0.7)});renderPicker();render();toast('Rasm qo\'yildi')};
+    setImg(pickT,{t:'img',v:cv.toDataURL('image/jpeg',big?0.8:0.7)});renderPicker();render();toast('Rasm qo\'yildi')};
     im.onerror=()=>toast('Bu faylni ochib bo\'lmadi');im.src=rd.result};rd.readAsDataURL(f)}
 $('pasteZone').addEventListener('paste',e=>{e.preventDefault();const items=[...(e.clipboardData?.items||[])];
   const it=items.find(i=>i.kind==='file'&&i.type.startsWith('image/'));$('pasteZone').textContent='';
@@ -891,6 +1096,15 @@ function shareList(l){const t=listText(l),u=encodeURIComponent(t);
     <a class="sbtn" href="https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${u}" target="_blank" rel="noopener">${IC.tg}Telegram orqali yuborish</a>
     <a class="sbtn" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">${IC.wa}WhatsApp orqali yuborish</a>
     <button type="button" class="sbtn" data-copy="${l.id}">${IC.copy}Matnni nusxalash</button>`)}
+function botSend(l,edit){const bot=(S.profile&&S.profile.bot)||'';
+  if(!bot||edit){openAct('Botga yuborish',`<div class="hint" style="margin:0">Ro'yxat yuboriladigan Telegram bot (yoki odam) username'ini yozing. Bir marta yozasiz — eslab qoladi.</div>
+    <label class="fl">Bot username<input id="botName" placeholder="masalan: bozorlik_royxat_bot" autocomplete="off" value="${esc(bot)}"></label>
+    <button type="button" class="btn" data-botsave="${l.id}">Saqlash va davom etish</button>`);setTimeout(()=>$('botName')&&$('botName').focus(),50);return}
+  const t=listText(l),href=`https://t.me/${encodeURIComponent(bot)}?text=${encodeURIComponent(t)}`;
+  openAct('Botga yuborish',`<div class="botto"><span class="botav">${IC.tg}</span><span><b>@${esc(bot)}</b><small>shu botga yuboriladi</small></span><button type="button" class="btn ghost" data-botedit="${l.id}">O'zgartirish</button></div>
+    <pre class="shtxt">${esc(t)}</pre>
+    <a class="sbtn botgo" href="${href}" target="_blank" rel="noopener">${IC.tg}Botga yuborish</a>
+    <div class="hint" style="margin:0">Telegram ochiladi va ro'yxat bot chatiga yozilgan holda turadi — faqat «Yuborish» ni bosasiz.</div>`)}
 async function pdfPages(l){
   try{await document.fonts.ready}catch(e){}
   const items=l.items.filter(i=>P(i.p)),W=595,H=842,sc=2,RH=74,M=34,F='"Onest",system-ui,-apple-system,"Segoe UI",sans-serif';
@@ -999,7 +1213,7 @@ async function showChek(l){openAct('Chek','<div class="empty">Chek tayyorlanmoqd
 function aggCard(l){const its=l.items.filter(i=>P(i.p)),src=l.src||[],ttl=l.name.replace(/ umumiy bozorlik$/,'');
   return`<div class="hc"><div class="hch"><span class="hcn"><b>${esc(ttl)}</b><small>${src.length?src.length+' ta taom · ':''}${its.length} ta mahsulot</small></span><span class="hct">${n0(cost(its))}<small>so'm</small></span></div>
   ${src.length?`<div class="hcs">${src.map(x=>{const dd=dayDate(x.d);return`<span class="hcc">${x.img&&x.img.t==='img'?`<img src="${x.img.v}" alt="">`:`<svg viewBox="0 0 24 24">${ICONS[(x.img&&x.img.v)||'savat']||ICONS.savat}</svg>`}${esc(x.n)}<i>${UZW[dd.getDay()].slice(0,2)} ${dd.getDate()}</i></span>`}).join('')}</div>`:''}
-  <div class="hca"><button class="ib" data-share="${l.id}" aria-label="Yuborish">${IC.send}</button><button class="ib" data-pdf="${l.id}" aria-label="PDF">${IC.pdf}</button><button class="ib" data-chek="${l.id}" aria-label="Chek">${IC.chek}</button><span style="flex:1"></span><button class="btn hco" data-open="${l.id}">Ochish</button><button class="x del" data-dlist="${l.id}" aria-label="O'chirish">×</button></div></div>`}
+  <div class="hca"><button class="ib" data-share="${l.id}" aria-label="Yuborish">${IC.send}</button><button class="ib" data-pdf="${l.id}" aria-label="PDF">${IC.pdf}</button><button class="ib" data-chek="${l.id}" aria-label="Chek">${IC.chek}</button><button class="ib botb" data-bot="${l.id}" aria-label="Botga yuborish">${IC.tg}<span>Botga</span></button><span style="flex:1"></span><button class="btn hco" data-open="${l.id}">Ochish</button><button class="x del" data-dlist="${l.id}" aria-label="O'chirish">×</button></div></div>`}
 function cardHtml(l){if(l.agg)return aggCard(l);const t=+String(l.id).slice(1),d=t?new Date(t):null;
   const src=l.agg&&l.src&&l.src.length?`<div class="lcsrc">${l.src.map(x=>{const dd=dayDate(x.d);return`<span class="lcs">${x.img?imgBox(x.img):imgBox({t:'icon',v:'savat'})}<b>${esc(x.n)}<small>${dd.getDate()}-${UZM[dd.getMonth()].slice(0,3)}, ${UZW[dd.getDay()].slice(0,2)}</small></b></span>`}).join('')}</div>`:'';
   return`${src?'<div class="lcagg">'+src:''}<div class="lc">${l.img?`<button class="cimgb" data-limg="${l.id}" aria-label="Rasm">${imgBox(l.img)}</button>`:''}<span class="lcn">«${esc(l.name)}»<small>${l.items.length} ta · ${som(cost(l.items))}${d?' · '+d.getDate()+'-'+UZM[d.getMonth()]:''}</small></span>
@@ -1053,7 +1267,7 @@ function renderCal(){const m=listsByDay(),tk=dkey(new Date());
     hero(UZMB[calM]+' oyi xarajati',ms,[[mc+' ta','ro\'yxat'],[act?kfmt(ms/act):'0','o\'rtacha kun'],[bestD?bestD+'-'+UZM[calM]:'—','eng ko\'p']])}
   if(calMode==='w'){const st=new Date(calWk),en=new Date(st);en.setDate(en.getDate()+6);let rows=[],ws=0,wc=0,mx=0;
     for(let i=0;i<7;i++){const d=new Date(st);d.setDate(d.getDate()+i);const k=dkey(d),ls=m[k]||[],sum=sumOf(ls);ws+=sum;wc+=ls.length;mx=Math.max(mx,sum);rows.push({d,k,ls,sum})}
-    $('calWeekBox').innerHTML=rows.map(o=>`<div class="wrow${o.k===tk?' today':''}"><span class="bar" style="width:${mx?Math.max(o.sum/mx*100,o.sum?8:0):0}%"></span><button type="button" class="wmain" data-day="${o.k}"><span class="wd"><small>${UZW[o.d.getDay()].slice(0,2)}</small><b>${o.d.getDate()}</b></span><span class="wmid"><b>${o.ls.length?o.ls.map(l=>esc(l.name)).join(', '):'—'}</b><small>${o.ls.length?o.ls.length+' ta ro\'yxat':UZW[o.d.getDay()]}</small></span><span class="wsum${o.sum?'':' zero'}">${o.sum?n0(o.sum):'0'}</span></button><div class="wplus">${[0,1,2,3].map(n=>{const l=o.ls[n];return l?`<div class="wfill${l.img&&l.img.t==='img'?' hasimg':''}">${l.img&&l.img.t==='img'?`<img src="${l.img.v}" alt="">`:l.img&&l.img.t==='icon'&&ICONS[l.img.v]?`<svg class="wico" viewBox="0 0 24 24">${ICONS[l.img.v]}</svg>`:''}<button type="button" class="wfo" data-wview="${l.id}"><b>${esc(l.name)}</b><small>${n0(cost(l.items))}</small></button><button type="button" class="wdel" data-wdel="${l.id}" aria-label="O'chirish">×</button></div>`:`<button type="button" class="wadd" data-wp="new" data-wk="${o.k}" aria-label="Ro'yxat qo'shish">+</button>`}).join('')}</div></div>`).join('');
+    $('calWeekBox').innerHTML=rows.map(o=>`<div class="wrow${o.k===tk?' today':''}"><span class="bar" style="width:${mx?Math.max(o.sum/mx*100,o.sum?8:0):0}%"></span><div class="whd"><button type="button" class="wmain" data-day="${o.k}"><span class="wd"><small>${UZW[o.d.getDay()].slice(0,2)}</small><b>${o.d.getDate()}</b></span><span class="wmid"><b>${o.ls.length?o.ls.map(l=>esc(l.name)).join(', '):'—'}</b><small>${o.ls.length?o.ls.length+' ta ro\'yxat':UZW[o.d.getDay()]}</small></span><span class="wsum${o.sum?'':' zero'}">${o.sum?n0(o.sum):'0'}</span></button><button type="button" class="wpl" data-wp="new" data-wk="${o.k}" aria-label="Ro'yxat qo'shish">+</button></div>${o.ls.length?`<div class="wplus">${o.ls.map(l=>`<div class="wfill${l.img&&l.img.t==='img'?' hasimg':''}">${l.img&&l.img.t==='img'?`<img src="${l.img.v}" alt="">`:l.img&&l.img.t==='icon'&&ICONS[l.img.v]?`<svg class="wico" viewBox="0 0 24 24">${ICONS[l.img.v]}</svg>`:''}<button type="button" class="wfo" data-wview="${l.id}"><b>${esc(l.name)}</b><small>${n0(cost(l.items))}</small></button><button type="button" class="wdel" data-wdel="${l.id}" aria-label="O'chirish">×</button></div>`).join('')}</div>`:''}</div>`).join('');
     const lbl=st.getMonth()===en.getMonth()?st.getDate()+'–'+en.getDate()+' '+UZM[st.getMonth()]:st.getDate()+'-'+UZM[st.getMonth()]+' – '+en.getDate()+'-'+UZM[en.getMonth()];
     $('calTitle').textContent=lbl;$('calSub').textContent=dkey(monOf(new Date()))===dkey(st)?'Shu hafta':st.getFullYear()+'-yil';
     const act=rows.filter(o=>o.ls.length).length;hero('Haftalik xarajat',ws,[[wc+' ta','ro\'yxat'],[act+' / 7','bozor kuni'],[act?kfmt(ws/act):'0','o\'rtacha kun']])}
@@ -1164,16 +1378,19 @@ function renderCP(){const d=dayDate(cpK);$('actM').classList.add('full');$('actT
   const tabs=[['menu','Menyular'],['taom','Taomlar'],['non','Nonushta'],['shir','Shirinliklar'],['prod','Mahsulotlar']];
   const card=(attr,img,nm,sub,c,badge)=>`<button type="button" class="cpc" ${attr}><span class="cpi">${img}<span class="cpp${badge?' on':''}${badge==='✓'?' ok':''}">${badge||'+'}</span></span><b>${c?som(c):'—'}</b><span class="cpn">${esc(nm)}</span><small>${sub}</small></button>`,row=(a,i,n,sb,c)=>{const key=a.includes('cpt')?'t:'+a.split('"')[1]:'d:'+a.split('"')[1];return card(a,i,n,sb,c,cpPick.has(key)?'✓':'')};
   let body,catSel='';
-  if(cpSeg==='menu'){body=S.templates.map(t=>{const its=tParts(t).flatMap(p=>p.items).filter(i=>P(i.p));return row(`data-cpt="${t.id}"`,imgBox({t:'icon',v:'savat'}),t.name,(tParts(t).length>1?tParts(t).length+" ta ro'yxat · ":'')+its.length+' ta mahsulot',cost(its))}).join('')}
+  const mrow=(attr,key,img,its,nm,sub,c)=>{const on=cpPick.has(key),pic=img&&img.t==='img'?`<img src="${img.v}" alt="">`:`<span class="mcol">${(its.length?its.slice(0,4):[null]).map(i=>`<i>${i?prodImg(P(i.p)):imgBox(img||{t:'icon',v:'savat'})}</i>`).join('')}</span>`;
+    return`<button type="button" class="mcard cpm${on?' on':''}" ${attr}><span class="mpw"><span class="mpic${its.length===1&&!(img&&img.t==='img')?' one':''}${img&&img.t==='img'?' photo':''}">${pic}</span></span><span class="mtx"><b class="mnm">${esc(nm)}</b><span class="mds">${sub}</span><span class="mft"><span class="mpr">${n0(c)} so'm</span><span class="cpsel">${on?'✓':'+'}</span></span></span></button>`};
+  let listMode=false;
+  if(cpSeg==='menu'){listMode=true;body=S.templates.map(t=>{const its=tParts(t).flatMap(p=>p.items).filter(i=>P(i.p));return mrow(`data-cpt="${t.id}"`,'t:'+t.id,t.img,its,t.name,(tParts(t).length>1?tParts(t).length+" ta ro'yxat · ":'')+(its.length?its.length+' ta mahsulot: '+its.map(i=>esc(P(i.p).name)).join(', '):"Hali mahsulot yo'q"),cost(its))}).join('')}
   else if(cpSeg==='prod'){const dl=cpDayList(false);const withP=S.cats.filter(c=>S.products.some(p=>p.cat===c));if(!withP.includes(cpCat))cpCat=withP[0]||null;
     const cnt=c=>S.products.filter(p=>p.cat===c).length;
     catSel=withP.length?`<div class="cpdd${cpCatOpen?' open':''}"><button type="button" class="cpddh" data-cpdd="1">${catImg(cpCat)}<span><small>Kategoriya</small>${esc(cpCat)}</span><em>${cnt(cpCat)} ta</em><i>▾</i></button>${cpCatOpen?`<div class="cpddl">${withP.map(c=>`<button type="button" class="${c===cpCat?'on':''}" data-cpcat="${esc(c)}">${catImg(c)}<span>${esc(c)}</span><em>${cnt(c)} ta</em>${c===cpCat?'<b>✓</b>':''}</button>`).join('')}</div>`:''}</div>`:'';
     body=S.cats.filter(c=>c===cpCat).map(c=>{const ps=S.products.filter(p=>p.cat===c);return ps.length?ps.map(p=>{const it=dl&&dl.items.find(i=>i.p===p.id);const on=cpSel===p.id;return`<div class="cpc cpcp${on?' sel':''}">${it?`<button type="button" class="cpun" data-cpun="${p.id}" aria-label="Bekor qilish">×</button>`:''}<button type="button" class="cpmain" data-cpp="${p.id}" data-mode="qolda"><span class="cpi">${prodImg(p)}${it?`<span class="cpp on">${it.q} ${esc(p.unit)}</span>`:''}</span><span class="cpn">${esc(p.name)}</span><b>${p.price?n0(p.price):'—'}<small>/${esc(p.unit)}</small></b></button><span class="cpb"><button type="button" class="${on&&cpMode==='qolda'?'on':''}" data-cpp="${p.id}" data-mode="qolda" aria-label="Qo'lda kiritish">✍</button><button type="button" class="${on&&cpMode==='taklif'?'on':''}" data-cpp="${p.id}" data-mode="taklif" aria-label="Takliflar">💡</button></span></div>`}).join(''):''}).join('')}
-  else body=S.dishes.filter(x=>x.type===cpSeg).map(x=>row(`data-cpd="${x.id}"`,x.img?imgBox(x.img):imgBox({t:'icon',v:DT[x.type].icon}),x.name,x.items.filter(i=>P(i.p)).length+' ta masalliq',dCost(x))).join('');
+  else{listMode=true;body=S.dishes.filter(x=>x.type===cpSeg).map(x=>{const its=x.items.filter(i=>P(i.p));return mrow(`data-cpd="${x.id}"`,'d:'+x.id,x.img||{t:'icon',v:DT[x.type].icon},its,x.name,its.length?its.length+' ta masalliq: '+its.map(i=>esc(P(i.p).name)).join(', '):"Hali masalliq yo'q",dCost(x))}).join('')}
   $('actBody').innerHTML=`<button type="button" class="mpadd${cpPick.size?'':' dim'}" data-cpgo="1"><span>✓</span>Menyuga qo'shish${cpPick.size?' ('+cpPick.size+')':''}</button>
   <div class="mtabs">${tabs.map(([k,t])=>`<button type="button" class="${k===cpSeg?'on':''}" data-cps="${k}">${t}</button>`).join('')}</div>
   ${catSel}
-  ${body?`<div class="cpg">${body}</div>`:`<div class="list"><div class="empty">Bu bo'limda hali hech narsa yo'q</div></div>`}
+  ${body?`<div class="${listMode?'mlist':'cpg'}">${body}</div>`:`<div class="list"><div class="empty">Bu bo'limda hali hech narsa yo'q</div></div>`}
   ${cpSeg==='prod'&&cpSel&&P(cpSel)?cpPanel():''}
   <div class="hint">${cpSeg==='prod'?`✍ — miqdor va narxni o'zingiz yozasiz, 💡 — tayyor takliflardan tanlaysiz. Shu kunning «${esc(cpDayName())}» ro'yxatiga qo'shiladi.`:"Keraklilarini + bilan belgilang (✓), keyin tepadagi «Menyuga qo'shish» ni bosing — hammasi shu kunga qo'shiladi."}</div>`}
 function cpSugQ(u){return u==='kg'?[0.5,1,1.5,2,3,5]:u==='litr'?[0.5,1,1.5,2,3,5]:u==='dona'?[1,2,3,5,10,20]:u==='gramm'?[100,200,250,500,1000]:[1,2,3,4,5,10]}
@@ -1373,6 +1590,10 @@ document.addEventListener('click',e=>{
   if(d.wopen){$('actM').hidden=true;S.active=d.wopen;calRet=true;openListAdd();return}
   if(d.cpdd){cpCatOpen=!cpCatOpen;return renderCP()}
   if(d.cpcat!=null){cpCat=d.cpcat;cpSel=null;cpCatOpen=false;return renderCP()}
+  if(d.bot){const l=S.lists.find(x=>x.id===d.bot);if(l)botSend(l);return}
+  if(d.botedit){const l=S.lists.find(x=>x.id===d.botedit);if(l)botSend(l,true);return}
+  if(d.botsave){const v=($('botName').value||'').trim().replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'');if(!/^[A-Za-z0-9_]{4,32}$/.test(v))return toast("Username noto'g'ri");S.profile=Object.assign({},S.profile,{bot:v});save();const l=S.lists.find(x=>x.id===d.botsave);if(l)botSend(l);return}
+  if(d.timg){return openPicker({k:'tpl',id:d.timg})}
   if(d.cps){cpSeg=d.cps;return renderCP()}
   if(d.cpun&&cpK){const p=P(d.cpun),l=cpDayList(false);if(l){l.items=l.items.filter(i=>i.p!==d.cpun);if(!l.items.length){S.lists=S.lists.filter(x=>x!==l);if(S.active===l.id&&S.lists.length)S.active=S.lists[0].id}}if(cpSel===d.cpun)cpSel=null;const y=$('actM').querySelector('.sheet').scrollTop;render();renderCP();$('actM').querySelector('.sheet').scrollTop=y;return toast(`${p?p.name:''} bekor qilindi`)}
   if(d.cpm){cpMode=d.cpm;return renderCP()}
@@ -1380,6 +1601,8 @@ document.addEventListener('click',e=>{
   if(d.cpq&&cpK&&cpSel){return cpSet(+d.cpq,d.cppr?+d.cppr:0)}
   if(d.cpadd&&cpK&&cpSel){const p=P(cpSel);let q=+$('cpQ').value||0;const t=+$('cpP').value||0;if(!q&&t&&p.price)q=t/p.price;if(!q&&t)q=1;return cpSet(q,t)}
   if(d.cpp&&cpK){cpSel=d.cpp;if(d.mode)cpMode=d.mode;renderCP();requestAnimationFrame(()=>{const bx=document.querySelector('.cpbox');if(bx)bx.scrollIntoView({block:'nearest'});const f=$('cpQ');if(f)f.focus()});return}
+  if(false){const p=P(d.cpp),l=cpDayList(true),it=l.items.find(i=>i.p===p.id&&(i.meal||'o')==='o');if(it)it.q=r2(it.q+step(p.unit));else l.items.push({p:p.id,q:step(p.unit),done:false,meal:'o'});
+    const y=$('actM').querySelector('.sheet').scrollTop;render();renderCP();$('actM').querySelector('.sheet').scrollTop=y;return toast(`${p.name} → «${l.name}»`)}
   if((d.cpt||d.cpd)&&cpK){const key=d.cpt?'t:'+d.cpt:'d:'+d.cpd;cpPick.has(key)?cpPick.delete(key):cpPick.add(key);const y=$('actM').querySelector('.sheet').scrollTop;renderCP();$('actM').querySelector('.sheet').scrollTop=y;return}
   if(d.cpgo&&cpK){if(!cpPick.size)return toast('Avval kerakli narsalarni + bilan belgilang');const nm=[];
     cpPick.forEach(key=>{const [k,id]=[key[0],key.slice(2)];
@@ -1463,7 +1686,7 @@ document.addEventListener('click',e=>{
     try{navigator.clipboard.writeText(t).then(()=>toast('Nusxalandi'),put)}catch(e){put()}return}
   if(d.dimp){let v;try{v=JSON.parse($('dataTxt').value.trim())}catch(e){return toast("Noto'g'ri ma'lumot — to'liq nusxalanganini tekshiring")}
     if(!v||!v.products)return toast("Noto'g'ri ma'lumot");if(!sure(b,'Almashtirilsinmi? Yana bosing'))return;
-    S=norm(v);$('actM').hidden=true;render();return toast("Ma'lumot yuklandi ✓")}
+    v.wiped1=true;S=norm(v);$('actM').hidden=true;render();return toast("Ma'lumot yuklandi ✓")}
   if(d.pfgo==='unit'){showSec('unit','prof');return render()}
   if(d.pfgo){if(d.pfgo==='taom'||d.pfgo==='non'||d.pfgo==='prod'){catSeg=d.pfgo;showSec('cat','prof')}else if(d.pfgo==='tpl')goTab('tpl');else if(d.pfgo==='in'){seg='in';goTab('list')}else if(d.pfgo==='cal')goTab('cal');return render()}
   if(b.id==='pfEdit'){pfEdit=true;renderProf();$('pfName').focus();return}
@@ -1581,6 +1804,19 @@ $('newListForm').onsubmit=e=>{e.preventDefault();discardTmp();
 $('newList').onclick=e=>{if(e.target.id==='newList')$('newList').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('newList').hidden=true});
 render();
+
+/* animatsiya: bo'lim yoki oyna ochilganda */
+{const anim=el=>{el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim');clearTimeout(el._at);el._at=setTimeout(()=>el.classList.remove('anim'),900)};
+ const mo=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;if(m.attributeName==='hidden'&&!el.hidden)anim(el)}));
+ document.querySelectorAll('section,.modal').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['hidden']}));
+ const t=document.getElementById('toast');if(t)new MutationObserver(()=>{if(!t.hidden){t.style.animation='none';void t.offsetWidth;t.style.animation=''}}).observe(t,{attributes:true,attributeFilter:['hidden']});}
+
+/* pastki panel: sirpanuvchi indikator */
+{const nav=document.querySelector('nav.tabs');if(nav){const ind=document.createElement('span');ind.className='tind';nav.prepend(ind);
+ const move=()=>{const b=nav.querySelector('button[role=tab][aria-selected="true"]');if(!b){ind.style.opacity=0;return}const nr=nav.getBoundingClientRect(),r=b.getBoundingClientRect();ind.style.opacity=1;ind.style.left=(r.left-nr.left+4)+'px';ind.style.width=(r.width-8)+'px'};
+ new MutationObserver(move).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-selected']});addEventListener('resize',move);setTimeout(move,50);
+ const pb=document.getElementById('plusBtn');pb&&pb.addEventListener('click',()=>{pb.classList.remove('spin');void pb.offsetWidth;pb.classList.add('spin')});
+ nav.querySelectorAll('button[role=tab]').forEach(b=>{b.style.position='relative';b.style.zIndex=1})}}
 </script>
 
 </body></html>
