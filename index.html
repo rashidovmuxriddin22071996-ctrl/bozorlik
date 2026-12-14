@@ -1888,4 +1888,41 @@ render();
  nav.querySelectorAll('button[role=tab]').forEach(b=>{b.style.position='relative';b.style.zIndex=1})}}
 </script>
 
+<div id="gate" style="box-sizing:border-box;display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--fg);font-family:var(--font,system-ui);padding:28px 22px;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px">
+<div style="width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:40px">🛒</div>
+<h2 id="gateT" style="margin:6px 0 0;font-size:24px">Bozorlik ro'yxati</h2>
+<p id="gateP" style="margin:0;color:var(--muted);font-size:15px;line-height:1.45;max-width:340px"></p>
+<button id="gateB" type="button" style="display:none;margin-top:8px;border:0;border-radius:16px;padding:16px 22px;width:100%;max-width:340px;box-sizing:border-box;background:var(--accent);color:#fff;font:700 16px var(--font,system-ui)"></button>
+<button id="gateR" type="button" style="display:none;border:1px solid var(--line);border-radius:16px;padding:13px 22px;width:100%;max-width:340px;box-sizing:border-box;background:var(--card);color:var(--fg);font:600 15px var(--font,system-ui)">🔄 Qayta tekshirish</button>
+</div>
+<script>
+(function(){
+  const ME_URL='https://bozorlik-bot.bozorlik-royxat.workers.dev/me', OWNER=8009331226;
+  const W=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+  const g=document.getElementById('gate'),T=document.getElementById('gateT'),Pp=document.getElementById('gateP'),B=document.getElementById('gateB'),R=document.getElementById('gateR');
+  const show=(t,p,b,fn,r)=>{g.style.display='flex';T.textContent=t;Pp.textContent=p;B.style.display=b?'block':'none';B.textContent=b||'';B.onclick=fn;R.style.display=r?'block':'none'};
+  if(!W){show("Bozorlik ro'yxati","Ilovani Telegramda @taomlar_bozorlik_bot orqali oching.","Botni ochish",()=>location.href='https://t.me/taomlar_bozorlik_bot');return}
+  const u=W.initDataUnsafe&&W.initDataUnsafe.user;
+  if(u&&u.id===OWNER)return;
+  let timer=null;
+  async function check(quiet){
+    if(!quiet)show("Bozorlik ro'yxati","Tekshirilmoqda…");
+    let st;
+    try{const fd=new FormData();fd.append('initData',W.initData);const r=await fetch(ME_URL,{method:'POST',body:fd});st=(await r.json()).status}
+    catch(e){show("Internet yo'q","Server bilan bog'lanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",null,null,1);return}
+    clearTimeout(timer);
+    if(st==='ok'){g.style.display='none';return}
+    if(st==='no'){show("Ruxsat yo'q","Kechirasiz, administrator sizga ruxsat bermagan.");return}
+    if(st==='pending'){show("⏳ Ruxsat kutilmoqda","Ro'yxatdan o'tdingiz. Administrator ruxsat berishi bilan botdan xabar keladi va ilova ochiladi.",null,null,1);timer=setTimeout(()=>check(1),15000);return}
+    show("Ro'yxatdan o'ting","Ilovadan foydalanish uchun telefon raqamingizni yuboring. Keyin administrator ruxsat beradi.","📱 Raqamni yuborish",reg,0);
+  }
+  function reg(){
+    if(W.requestContact&&W.isVersionAtLeast&&W.isVersionAtLeast('6.9')){
+      W.requestContact(ok=>{if(ok){show("Yuborilmoqda…","Biroz kuting…");setTimeout(()=>check(1),2500)}});
+    }else{W.openTelegramLink('https://t.me/taomlar_bozorlik_bot?start=reg');W.close()}
+  }
+  R.onclick=()=>check();
+  check();
+})();
+</script>
 </body></html>
