@@ -1096,7 +1096,7 @@ function shareList(l){const t=listText(l),u=encodeURIComponent(t);
     <a class="sbtn" href="https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${u}" target="_blank" rel="noopener">${IC.tg}Telegram orqali yuborish</a>
     <a class="sbtn" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">${IC.wa}WhatsApp orqali yuborish</a>
     <button type="button" class="sbtn" data-copy="${l.id}">${IC.copy}Matnni nusxalash</button>`)}
-function botSend(l,edit){const bot=(S.profile&&S.profile.bot)||'';
+function botSend(l,edit){const bot=(S.profile&&S.profile.bot)||'taomlar_bozorlik_bot';
   if(!bot||edit){openAct('Botga yuborish',`<div class="hint" style="margin:0">Ro'yxat yuboriladigan Telegram bot (yoki odam) username'ini yozing. Bir marta yozasiz — eslab qoladi.</div>
     <label class="fl">Bot username<input id="botName" placeholder="masalan: bozorlik_royxat_bot" autocomplete="off" value="${esc(bot)}"></label>
     <button type="button" class="btn" data-botsave="${l.id}">Saqlash va davom etish</button>`);setTimeout(()=>$('botName')&&$('botName').focus(),50);return}
