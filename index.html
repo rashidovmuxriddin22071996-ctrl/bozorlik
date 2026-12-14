@@ -1152,12 +1152,18 @@ function botSend(l,edit){const bot=(S.profile&&S.profile.bot)||'taomlar_bozorlik
       <button type="button" class="botopen" data-botfile="${l.id}">${IC.tg}Telegramdan yuborish</button>
       <div id="botStep"></div></div>`)}
 let botSel='pdf';
+const SEND_URL='https://bozorlik-bot.bozorlik-royxat.workers.dev/send';
 async function fileBlob(kind,l){const nm=l.name.replace(/[\\/:*?"<>|']/g,'');
   if(kind==='pdf'){if(!window.jspdf)throw new Error('PDF kutubxonasi yuklanmadi');const pg=await pdfPages(l),doc=new jspdf.jsPDF({unit:'pt',format:'a4'});pg.forEach((c,k)=>{if(k)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,595,842)});return{name:nm+'.pdf',blob:doc.output('blob'),type:'application/pdf'}}
   if(kind==='png'){const pg=await pdfPages(l),W=pg[0].width,H=pg.reduce((a,c)=>a+c.height,0),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');let y=0;pg.forEach(c=>{x.drawImage(c,0,y);y+=c.height});return{name:'royxat-'+nm+'.png',blob:await new Promise(r=>cv.toBlob(r,'image/png')),type:'image/png'}}
   const c=await receiptCanvas(l);return{name:'chek-'+nm+'.png',blob:await new Promise(r=>c.toBlob(r,'image/png')),type:'image/png'}}
 async function botFile(l,btn){const bot=(S.profile&&S.profile.bot)||'taomlar_bozorlik_bot';btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Tayyorlanmoqda…';
   try{const f=await fileBlob(botSel,l);
+    if(TG&&TG.initData){btn.innerHTML='Yuborilmoqda…';
+      const fd=new FormData();fd.append('file',f.blob,f.name);fd.append('initData',TG.initData);fd.append('caption',"Bozorlik ro'yxati: "+l.name+' · '+som(cost(l.items)));
+      const r=await fetch(SEND_URL,{method:'POST',body:fd}),j=await r.json().catch(()=>({}));
+      if(j.ok){$('botStep').innerHTML=`<div class="bstep"><b>✓ «${esc(f.name)}» botga yuborildi</b><small>Fayl @taomlar_bozorlik_bot chatida. U yerdan istalgan odamga «Uzatish» (Переслать) qilishingiz mumkin.</small></div>`;toast('Yuborildi ✓');try{TG.HapticFeedback.notificationOccurred('success')}catch(e){}btn.disabled=false;btn.innerHTML=old;return}
+      toast(j.error&&/blocked|chat not found|initiate/i.test(j.error)?'Avval botga /start yozing':'Yuborilmadi: '+(j.error||r.status))}
     try{const file=new File([f.blob],f.name,{type:f.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f.name});btn.disabled=false;btn.innerHTML=old;return}}catch(e){if(e&&e.name==='AbortError'){btn.disabled=false;btn.innerHTML=old;return}}
     await saveFile(f.name,f.blob);
     $('botStep').innerHTML=`<div class="bstep"><b>✓ «${esc(f.name)}» saqlandi</b><small>Endi botni oching va 📎 orqali shu faylni tanlab yuboring</small><a class="botgo2" href="https://t.me/${encodeURIComponent(bot)}" target="_blank" rel="noopener">${IC.tg}@${esc(bot)} ni ochish</a></div>`}
