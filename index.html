@@ -258,7 +258,7 @@ textarea{width:100%;min-height:160px;font:14px/1.45 var(--font);padding:10px;bor
 .catform input{padding:7px 10px;font-size:14px}.catform .btn{padding:7px 10px;font-size:13px}
 #catList .row{min-height:44px;padding:4px 6px 4px 8px;gap:4px}
 #catList .cimg{width:32px;height:32px;border-radius:9px}#catList .cimg svg{width:19px;height:19px}
-#catList .name{font-size:14.5px}#catList .x{width:28px;height:28px;font-size:14px}#catList .cnt{font-size:12px;min-width:16px}
+#catList .name{font-size:14.5px}#catList .x{width:28px;height:28px;font-size:14px}.x.sure,#catList .x.sure,.mft .x.sure{width:auto!important;min-width:max-content;padding:0 10px!important;white-space:nowrap;font-size:12px!important;border-radius:8px!important;color:#fff!important;background:var(--warn)!important}#catList .row:has(.x.sure) .x:not(.sure),#catList .row:has(.x.sure) .cnt{display:none}#catList .cnt{font-size:12px;min-width:16px}
 .ug{display:flex;flex-wrap:wrap;gap:5px}
 .ug button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:9px;padding:6px 10px;font:600 13px var(--font);cursor:pointer}
 .ug button.on{background:var(--accent);border-color:var(--accent);color:var(--on,#fff)}
@@ -861,8 +861,9 @@ function norm(v){
 }
 let S;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.products)S=norm(v)}catch(e){}
-if(!S)S=norm(seed());
-const S0=JSON.stringify(S);
+const EMPTY=()=>({cats:DEF.slice(),products:[],list:[],templates:[]});
+if(!S)S=norm(KEY!==KEY0?EMPTY():seed());
+const S0=JSON.stringify(KEY!==KEY0?norm(EMPTY()):S);
 
 const $=id=>document.getElementById(id);
 const P=id=>S.products.find(p=>p.id===id);
@@ -917,7 +918,8 @@ function save(){
 (async()=>{
   if(!CS){setSync(TG?'shu telefonda saqlanadi':'shu qurilmada saqlanadi');return}
   try{
-    const n=+((await csGet(['sn'])).sn||0);
+    let n=+((await csGet(['sn'])).sn||0);
+    if(KEY!==KEY0&&!(await csGet(['v2'])).v2){S=norm(JSON.parse(S0));n=0;lastSaved=null;try{localStorage.removeItem(KEY)}catch(e){}await csSet('v2','1')}
     if(n){const keys=[...Array(n)].map((_,i)=>'s'+i),v=await csGet(keys),ch=keys.map(k=>v[k]||''),d=JSON.parse(ch.join(''));
       if(d&&d.products){S=norm(d);prevCh=ch;
         if(KEY!==KEY0&&ch.join('')===localStorage.getItem(KEY0)){S=norm(JSON.parse(S0));lastSaved=null}}}
@@ -1808,7 +1810,7 @@ document.addEventListener('click',e=>{
   if(d.ccat){editCat=null;return render()}
   if(d.scat)return saveCat();
   if(d.dcat){const c=d.dcat,gone=S.products.filter(p=>p.cat===c),ids=new Set(gone.map(p=>p.id));
-    if(!sure(b,gone.length?`${gone.length} ta mahsulot bilan o'chirilsinmi?`:"O'chirilsinmi?"))return;
+    if(!sure(b,gone.length?`${gone.length} ta bilan o'chirilsinmi?`:"O'chirilsinmi?"))return;
     S.cats=S.cats.filter(x=>x!==c);delete S.catImg[c];
     S.products=S.products.filter(p=>!ids.has(p.id));S.templates.forEach(t=>{t.items=t.items.filter(i=>!ids.has(i.p));if(t.parts)t.parts.forEach(p=>p.items=p.items.filter(i=>!ids.has(i.p)))});S.lists.forEach(l=>l.items=l.items.filter(i=>!ids.has(i.p)));
     if(openCat===c)openCat=null;render();return toast(gone.length?`«${c}» va ichidagi ${gone.length} ta mahsulot o'chirildi`:`«${c}» o'chirildi`)}
