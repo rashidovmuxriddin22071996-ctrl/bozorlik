@@ -1154,7 +1154,7 @@ function botSend(l,edit){const bot=(S.profile&&S.profile.bot)||'taomlar_bozorlik
 let botSel='pdf';
 const SEND_URL='https://bozorlik-bot.bozorlik-royxat.workers.dev/send';
 async function fileBlob(kind,l){const nm=l.name.replace(/[\\/:*?"<>|']/g,'');
-  if(kind==='pdf'){if(!window.jspdf)throw new Error('PDF kutubxonasi yuklanmadi');const pg=await pdfPages(l),doc=new jspdf.jsPDF({unit:'pt',format:'a4'});pg.forEach((c,k)=>{if(k)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,595,842)});return{name:nm+'.pdf',blob:doc.output('blob'),type:'application/pdf'}}
+  if(kind==='pdf'){if(!window.jspdf)throw new Error('PDF kutubxonasi yuklanmadi');const pg=await pdfPages(l),ph=pg[0].height/2,doc=new jspdf.jsPDF({unit:'pt',format:[595,ph]});pg.forEach((c,k)=>{if(k)doc.addPage([595,c.height/2]);doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,595,c.height/2)});return{name:nm+'.pdf',blob:doc.output('blob'),type:'application/pdf'}}
   if(kind==='png'){const pg=await pdfPages(l),W=pg[0].width,H=pg.reduce((a,c)=>a+c.height,0),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');let y=0;pg.forEach(c=>{x.drawImage(c,0,y);y+=c.height});return{name:'royxat-'+nm+'.png',blob:await new Promise(r=>cv.toBlob(r,'image/png')),type:'image/png'}}
   const c=await receiptCanvas(l);return{name:'chek-'+nm+'.png',blob:await new Promise(r=>c.toBlob(r,'image/png')),type:'image/png'}}
 async function botFile(l,btn){const bot=(S.profile&&S.profile.bot)||'taomlar_bozorlik_bot';btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Tayyorlanmoqda…';
@@ -1171,9 +1171,9 @@ async function botFile(l,btn){const bot=(S.profile&&S.profile.bot)||'taomlar_boz
   btn.disabled=false;btn.innerHTML=old}
 async function fullPng(l){toast('Rasm tayyorlanmoqda…');const pg=await pdfPages(l),W=pg[0].width,H=pg.reduce((a,c)=>a+c.height,0),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');let y=0;pg.forEach(c=>{x.drawImage(c,0,y);y+=c.height});
   cv.toBlob(bl=>saveFile('royxat-'+l.name.replace(/[\\/:*?"<>|']/g,'')+'.png',bl),'image/png')}
-async function pdfPages(l){
+async function pdfPages(l,one=1){
   try{await document.fonts.ready}catch(e){}
-  const items=l.items.filter(i=>P(i.p)),W=595,H=842,sc=2,RH=74,M=34,F='"Onest",system-ui,-apple-system,"Segoe UI",sans-serif';
+  const items=l.items.filter(i=>P(i.p)),W=595,RH=74,H=one?Math.max(842,230+items.length*RH+10+130+60):842,sc=2,M=34,F='"Onest",system-ui,-apple-system,"Segoe UI",sans-serif';
   const imgs=await Promise.all(items.map(i=>{const sp=imgSpec(P(i.p));return sp.img?loadImg(sp.img):null}));
   const pages=[];let x,y,pn=0;const total=cost(l.items);
   const txt=(t,X,Y,f,col,al)=>{x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.fillText(t,X,Y)};
@@ -1212,14 +1212,14 @@ async function pdfPages(l){
   y+=112;txt('Xaridingiz uchun rahmat!',W/2,y,'700 15px '+F,'#2f7d4a','center');foot();
   return pages}
 async function showPdf(l){openAct('PDF','<div class="empty">PDF tayyorlanmoqda…</div>');const pg=await pdfPages(l);
-  $('actBody').innerHTML=`<div class="hint">${pg.length} sahifa · A4</div>`+pg.map(c=>`<img src="${c.toDataURL('image/jpeg',0.9)}" alt="PDF sahifasi" style="border:1px solid var(--line)">`).join('')+
+  $('actBody').innerHTML=`<div class="hint">Bitta umumiy ro'yxat</div>`+pg.map(c=>`<img src="${c.toDataURL('image/jpeg',0.9)}" alt="PDF sahifasi" style="border:1px solid var(--line)">`).join('')+
     `<button type="button" class="sbtn" data-pdfsave="${l.id}">${IC.dl}PDF ni saqlash / ulashish</button>
      <a class="sbtn" href="https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(listText(l))}" target="_blank" rel="noopener">${IC.tg}Telegram orqali yuborish</a>
      <a class="sbtn" href="https://wa.me/?text=${encodeURIComponent(listText(l))}" target="_blank" rel="noopener">${IC.wa}WhatsApp orqali yuborish</a>`}
 async function makePdf(l){
   if(!window.jspdf)return toast('PDF kutubxonasi yuklanmadi, internetni tekshiring');
-  const pg=await pdfPages(l),doc=new jspdf.jsPDF({unit:'pt',format:'a4'});
-  pg.forEach((c,k)=>{if(k)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,595,842)});
+  const pg=await pdfPages(l),doc=new jspdf.jsPDF({unit:'pt',format:[595,pg[0].height/2]});
+  pg.forEach((c,k)=>{if(k)doc.addPage([595,c.height/2]);doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,595,c.height/2)});
   saveFile(l.name.replace(/[\\/:*?"<>|]/g,'')+'.pdf',doc.output('arraybuffer'))}
 const PAL=['#2f7d4a','#e07a2e','#d0473a','#3a78d4','#8a56c9','#16a090','#c99a12','#d24f8a'];
 const catCol=c=>{const k=S.cats.indexOf(c);return PAL[(k<0?0:k)%PAL.length]};
