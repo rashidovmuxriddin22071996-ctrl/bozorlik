@@ -832,7 +832,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const KEY='bozorlik_v1';
+const KEY0='bozorlik_v1',KEY=(()=>{try{const W=Telegram.WebApp,u=W.initData&&W.initDataUnsafe.user;if(u&&u.id&&u.id!==8009331226)return KEY0+'_'+u.id}catch(e){}return KEY0})();
 const DEF=["Sabzavotlar","Mevalar","Go'sht","Sut mahsulotlari","Don va un","Ichimliklar","Boshqa"];
 const CATMAP={Mosh:"Don va un",Guruch:"Don va un",Un:"Don va un",Kartoshka:"Sabzavotlar",Sabzi:"Sabzavotlar",Piyoz:"Sabzavotlar",Pomidor:"Sabzavotlar",Bodring:"Sabzavotlar","Ko'kat":"Sabzavotlar","Go'sht":"Go'sht",Sut:"Sut mahsulotlari",Tuxum:"Sut mahsulotlari",Choy:"Ichimliklar",Kola:"Ichimliklar",Olma:"Mevalar"};
 const seed=()=>({
@@ -862,6 +862,7 @@ function norm(v){
 let S;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.products)S=norm(v)}catch(e){}
 if(!S)S=norm(seed());
+const S0=JSON.stringify(S);
 
 const $=id=>document.getElementById(id);
 const P=id=>S.products.find(p=>p.id===id);
@@ -918,8 +919,9 @@ function save(){
   try{
     const n=+((await csGet(['sn'])).sn||0);
     if(n){const keys=[...Array(n)].map((_,i)=>'s'+i),v=await csGet(keys),ch=keys.map(k=>v[k]||''),d=JSON.parse(ch.join(''));
-      if(d&&d.products){S=norm(d);prevCh=ch}}
-    cloudOk=true;setSync('☁ saqlandi');render();
+      if(d&&d.products){S=norm(d);prevCh=ch;
+        if(KEY!==KEY0&&ch.join('')===localStorage.getItem(KEY0)){S=norm(JSON.parse(S0));lastSaved=null}}}
+    cloudOk=true;setSync('☁ saqlandi');render();if(lastSaved===null)save();
   }catch(e){setSync('shu telefonda saqlanadi')}
 })();
 
