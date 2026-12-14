@@ -895,6 +895,21 @@ if(TG){try{TG.ready();TG.expand();
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!TG)return;const h=a.href;
   if(/^https:\/\/t\.me\//.test(h)){e.preventDefault();TG.openTelegramLink(h)}else if(/^https?:/.test(h)){e.preventDefault();TG.openLink(h)}},true);
 
+
+/* ---- botga ulash: taom/mahsulotlar botga, botdagi ro'yxatlar ilovaga ---- */
+const BOT_API='https://bozorlik-bot.bozorlik-royxat.workers.dev';let bsT=null;
+function botSync(){if(!TG||!TG.initData)return;clearTimeout(bsT);bsT=setTimeout(async()=>{try{
+  const D={c:S.cats,p:Object.fromEntries(S.products.map(p=>[p.id,[p.name,p.unit,p.cat,+p.price||0]])),
+    m:S.templates.map(t=>[t.id,t.name,(t.items||[]).filter(i=>P(i.p)).map(i=>[i.p,+i.q||0])]),
+    d:(S.dishes||[]).map(x=>[x.id,x.type,x.name,(x.items||[]).filter(i=>P(i.p)).map(i=>[i.p,+i.q||0])])};
+  const j=JSON.stringify(D),bk=KEY+'_bs';if(localStorage.getItem(bk)===j)return;
+  const fd=new FormData();fd.append('initData',TG.initData);fd.append('data',j);
+  const r=await (await fetch(BOT_API+'/sync',{method:'POST',body:fd})).json();if(r.ok)localStorage.setItem(bk,j)}catch(e){}},3000)}
+async function botInbox(){if(!TG||!TG.initData)return;try{const fd=new FormData();fd.append('initData',TG.initData);
+  const r=await (await fetch(BOT_API+'/inbox',{method:'POST',body:fd})).json();
+  if(r.ok&&r.lists&&r.lists.length){r.lists.forEach((l,k)=>S.inbox.push({id:'i'+Date.now()+k,at:l.at||Date.now(),name:l.name||"Botdan ro'yxat",items:(l.items||[]).map(i=>({n:i.n,q:+i.q||0,u:i.u||'',pr:+i.pr||0}))}));
+    seg='in';render();save();toast(r.lists.length+" ta ro'yxat botdan keldi — «Menga yuborilgan»")}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')botInbox()});
 /* ---- saqlash: telefon + Telegram bulut ---- */
 const CS=TG&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
 const csGet=keys=>new Promise((res,rej)=>CS.getItems(keys,(e,v)=>e?rej(e):res(v||{})));
@@ -913,7 +928,7 @@ function save(){
   try{localStorage.setItem(KEY,j)}catch(e){}
   if(!cloudOk||j===lastSaved)return;
   lastSaved=j;clearTimeout(saveT);setSync('saqlanmoqda…');
-  saveT=setTimeout(()=>{writing=writing.then(()=>cloudWrite(j)).then(()=>setSync('☁ saqlandi')).catch(e=>{lastSaved=null;setSync(e&&e.message==='juda katta'?'faqat shu telefonda saqlandi':'saqlanmadi, internetni tekshiring')})},1200);
+  saveT=setTimeout(()=>{writing=writing.then(()=>cloudWrite(j)).then(()=>{setSync('☁ saqlandi');botSync()}).catch(e=>{lastSaved=null;setSync(e&&e.message==='juda katta'?'faqat shu telefonda saqlandi':'saqlanmadi, internetni tekshiring')})},1200);
 }
 (async()=>{
   if(!CS){setSync(TG?'shu telefonda saqlanadi':'shu qurilmada saqlanadi');return}
@@ -923,7 +938,7 @@ function save(){
     if(n){const keys=[...Array(n)].map((_,i)=>'s'+i),v=await csGet(keys),ch=keys.map(k=>v[k]||''),d=JSON.parse(ch.join(''));
       if(d&&d.products){S=norm(d);prevCh=ch;
         if(KEY!==KEY0&&ch.join('')===localStorage.getItem(KEY0)){S=norm(JSON.parse(S0));lastSaved=null}}}
-    cloudOk=true;setSync('☁ saqlandi');render();if(lastSaved===null)save();
+    cloudOk=true;setSync('☁ saqlandi');render();botSync();botInbox();if(lastSaved===null)save();
   }catch(e){setSync('shu telefonda saqlanadi')}
 })();
 
